@@ -8,7 +8,6 @@ on:
       tag:
         description: Published GitHub release tag
         required: true
-        default: v2.2.0
 
 permissions:
   contents: read

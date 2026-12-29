@@ -90,14 +90,21 @@ public class PackCacheUtils {
         }
         Version3 oldVersion = Version3.fromArray(CACHE_DATES.lastExtrasPackVersion);
         Version3 latestExtrasPackVersion = getPackVersion("https://raw.githubusercontent.com/GeyserExtras/GeyserExtrasPack/main/src/pack/manifest.json");
+        if (!latestExtrasPackVersion.isNewer(oldVersion)) return false;
         CACHE_DATES.lastExtrasPackVersion = latestExtrasPackVersion.asArray();
-        return latestExtrasPackVersion.isNewer(oldVersion);
+        return true;
     }
 
     private static Version3 getPackVersion(String url) {
         try {
-            byte[] data = new URL(url).openStream().readAllBytes();
-            JsonNode manifestJson = JSON_MAPPER.readTree(data);
+            // This optional check runs during startup, with a usable pack already on disk.
+            var connection = new URL(url).openConnection();
+            connection.setConnectTimeout(5000);
+            connection.setReadTimeout(5000);
+            JsonNode manifestJson;
+            try (InputStream stream = connection.getInputStream()) {
+                manifestJson = JSON_MAPPER.readTree(stream);
+            }
             ArrayList<Integer> versionArray = new ArrayList<>();
             for (JsonNode node : manifestJson.get("header").get("version")) {
                 versionArray.add(node.asInt());

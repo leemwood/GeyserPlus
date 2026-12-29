@@ -13,7 +13,6 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.block.BlockPlaceEvent;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerKickEvent;
-import org.bukkit.event.player.PlayerLoginEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.util.RayTraceResult;
 import org.bukkit.util.Vector;
@@ -54,11 +53,6 @@ public class SpigotListener implements Listener {
         player.stopSound("minecraft:jump." + blockName);
         player.stopSound("minecraft:hit." + blockName);
         player.stopSound("minecraft:fall." + blockName);
-    }
-
-    @EventHandler
-    public void onPlayerLogin(PlayerLoginEvent event) {
-
     }
 
     @EventHandler

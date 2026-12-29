@@ -11,6 +11,8 @@ import dev.letsgoaway.geyserextras.core.utils.IsAvailable;
 import dev.letsgoaway.geyserextras.core.utils.TickUtil;
 import dev.letsgoaway.geyserextras.spigot.config.GeyserExtrasSpigotConfig;
 import dev.letsgoaway.geyserextras.spigot.config.SpigotConfigLoader;
+import dev.letsgoaway.geyserextras.spigot.combat.BedrockSpearCombat;
+import dev.letsgoaway.geyserextras.spigot.regions.BedrockRegions;
 import lombok.Getter;
 import lombok.Setter;
 import org.bukkit.Bukkit;
@@ -31,6 +33,8 @@ public class GeyserExtrasSpigot extends JavaPlugin implements Server {
     public static GeyserExtrasSpigot SPIGOT;
 
     private static SpigotTickUtil spigotTickUtil;
+    private BedrockSpearCombat bedrockSpearCombat;
+    @Getter private BedrockRegions bedrockRegions;
 
 
     @Getter
@@ -82,6 +86,18 @@ public class GeyserExtrasSpigot extends JavaPlugin implements Server {
 
         this.getServer().getPluginManager().registerEvents(new SpigotListener(), this);
         CORE = new GeyserExtras(this);
+        if (platformConfig.isExperimentalBedrockRegions()) {
+            bedrockRegions = new BedrockRegions(this);
+        }
+        if (platformConfig.isExperimentalBedrockSpearBehavior()) {
+            try {
+                bedrockSpearCombat = new BedrockSpearCombat(this);
+                bedrockSpearCombat.start();
+            } catch (ReflectiveOperationException | RuntimeException error) {
+                if (bedrockSpearCombat != null) bedrockSpearCombat.close();
+                getLogger().warning("Experimental Bedrock spear combat is unavailable; keeping native combat: " + error);
+            }
+        }
         Bukkit.getScheduler().scheduleSyncRepeatingTask(this, () -> {
             CORE.serverTick();
         }, 0L, 0L);
@@ -100,6 +116,8 @@ public class GeyserExtrasSpigot extends JavaPlugin implements Server {
 
     @Override
     public void onDisable() {
+        if (bedrockRegions != null) bedrockRegions.close();
+        if (bedrockSpearCombat != null) bedrockSpearCombat.close();
         CORE.autoReconnectAll();
         if (IsAvailable.packetevents()) {
             dev.letsgoaway.geyserextras.core.protocol.ProtocolHandler.terminate();

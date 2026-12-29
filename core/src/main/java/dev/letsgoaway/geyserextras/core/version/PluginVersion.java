@@ -17,7 +17,7 @@ import static dev.letsgoaway.geyserextras.core.GeyserExtras.GE;
 import static dev.letsgoaway.geyserextras.core.GeyserExtras.SERVER;
 
 public class PluginVersion {
-    public static final String GE_VERSION = "2.2.0";
+    public static final String GE_VERSION = "2.2.1";
 
     public static String latestVersion = "";
     public static String latestVersionModrinthID = "";
@@ -37,7 +37,10 @@ public class PluginVersion {
             request.connect();
             JsonElement root = JsonParser.parseReader(new InputStreamReader((InputStream) request.getContent()));
 
+            Version3 installed = Version3.fromString(GE_VERSION);
             for (JsonElement version : root.getAsJsonArray()) {
+                String channel = version.getAsJsonObject().get("version_type").getAsString();
+                if (!channel.equals("release")) continue;
                 List<String> loadersArray = new ArrayList<>();
                 JsonArray loaders = version.getAsJsonObject().get("loaders").getAsJsonArray();
                 loaders.forEach(loader -> {
@@ -46,7 +49,7 @@ public class PluginVersion {
                 if (loadersArray.contains(ServerType.type.name().toLowerCase()) || (ServerType.isExtension() && loadersArray.contains("geyser"))) {
                     latestVersion = version.getAsJsonObject().get("version_number").getAsString();
                     latestVersionModrinthID = version.getAsJsonObject().get("id").getAsString();
-                    return Version3.fromString(latestVersion).isNewer(Version3.fromString(GE_VERSION));
+                    return Version3.fromString(latestVersion).isNewer(installed);
                 }
             }
             return false;

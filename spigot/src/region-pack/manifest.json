@@ -1,0 +1,17 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "GeyserPlus Regions",
+    "description": "Server coordinates below the Bedrock position",
+    "uuid": "df762e9d-b1ad-443e-afea-db09066459f3",
+    "version": [1, 0, 1],
+    "min_engine_version": [1, 21, 0]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "76cb95ca-db6c-406c-aa83-74c3e3911ed2",
+      "version": [1, 0, 1]
+    }
+  ]
+}

@@ -1,7 +1,8 @@
 package dev.letsgoaway.geyserextras.core.preferences;
 
 import dev.letsgoaway.geyserextras.core.locale.BedrockLocale;
-import org.geysermc.geyser.api.bedrock.camera.CameraPerspective;
+import org.geysermc.geyser.api.bedrock.camera.preset.CameraPresets;
+import org.geysermc.geyser.api.bedrock.camera.preset.PerspectivePreset;
 import org.geysermc.geyser.session.GeyserSession;
 
 import java.util.LinkedHashMap;
@@ -30,22 +31,13 @@ public enum Perspectives {
         return perspective.name();
     }
 
-    public CameraPerspective getGeyser() {
-        switch (this) {
-            case OFF -> {
-                return null;
-            }
-            case FIRST_PERSON -> {
-                return CameraPerspective.FIRST_PERSON;
-            }
-            case THIRD_PERSON_BACK -> {
-                return CameraPerspective.THIRD_PERSON;
-            }
-            case THIRD_PERSON_FRONT -> {
-                return CameraPerspective.THIRD_PERSON_FRONT;
-            }
-        }
-        return CameraPerspective.FIRST_PERSON;
+    public PerspectivePreset getGeyser() {
+        return switch (this) {
+            case OFF -> null;
+            case FIRST_PERSON -> CameraPresets.FIRST_PERSON;
+            case THIRD_PERSON_BACK -> CameraPresets.THIRD_PERSON;
+            case THIRD_PERSON_FRONT -> CameraPresets.THIRD_PERSON_FRONT;
+        };
     }
 
     // I'm sure there is a better way to do this but good enough for now

@@ -1,0 +1,79 @@
+{
+  "namespace": "hud",
+  "root_panel/chat_stack": {
+    "modifications": [
+      {
+        "array_name": "controls",
+        "control_name": "player_position",
+        "operation": "insert_after",
+        "value": [
+          { "gp_region_data@hud.gp_region_data": {} },
+          { "gp_region_line@hud.gp_region_line": {} }
+        ]
+      }
+    ]
+  },
+  "gp_region_data": {
+    "type": "panel",
+    "size": [0, 0],
+    "$gp_prefix": "geyseropt:gp_coords:",
+    "property_bag": { "#gp_saved_tip": "" },
+    "bindings": [
+      { "binding_name": "#tip_text", "binding_condition": "always" },
+      {
+        "binding_name": "#tip_text",
+        "binding_name_override": "#gp_saved_tip",
+        "binding_condition": "visibility_changed"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "(not (#tip_text = #gp_saved_tip) and (('%.20s' * #tip_text) = $gp_prefix))",
+        "target_property_name": "#visible"
+      }
+    ]
+  },
+  "gp_region_line": {
+    "type": "image",
+    "$gp_prefix": "geyseropt:gp_coords:",
+    "property_bag": { "#gp_line": "" },
+    "size": ["100%c + 6px", "100%c + 2px"],
+    "texture": "textures/ui/Black",
+    "bindings": [
+      { "binding_name": "#hud_text_background_alpha", "binding_name_override": "#alpha" },
+      { "binding_name": "#player_position_visible", "binding_condition": "always" },
+      {
+        "binding_type": "view",
+        "source_control_name": "gp_region_data",
+        "resolve_sibling_scope": true,
+        "source_property_name": "#gp_saved_tip",
+        "target_property_name": "#gp_line"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "(#player_position_visible and (('%.20s' * #gp_line) = $gp_prefix) and not (#gp_line = $gp_prefix))",
+        "target_property_name": "#visible"
+      }
+    ],
+    "controls": [
+      {
+        "gp_region_label": {
+          "type": "label",
+          "anchor_from": "bottom_middle",
+          "anchor_to": "bottom_middle",
+          "layer": 1,
+          "color": "$chat_text_color",
+          "text": "#text",
+          "shadow": true,
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "gp_region_line",
+              "source_property_name": "(#gp_line - $gp_prefix)",
+              "target_property_name": "#text"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

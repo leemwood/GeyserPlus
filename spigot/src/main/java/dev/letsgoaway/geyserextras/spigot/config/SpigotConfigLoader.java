@@ -14,12 +14,15 @@ import static dev.letsgoaway.geyserextras.spigot.GeyserExtrasSpigot.SPIGOT;
 
 public class SpigotConfigLoader {
 
-    public static final int LATEST_VERSION = 1;
+    public static final int LATEST_VERSION = 4;
     private static final String HEADER = """
             GeyserExtras - Spigot Configuration
             """;
     private static final ConfigurationTransformation.Versioned transformer = ConfigurationTransformation.versionedBuilder()
             .addVersion(1, zeroToOne())
+            .addVersion(2, ConfigurationTransformation.builder().build())
+            .addVersion(3, ConfigurationTransformation.builder().build())
+            .addVersion(4, ConfigurationTransformation.builder().build())
             .build();
 
 

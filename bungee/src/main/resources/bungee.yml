@@ -1,6 +1,6 @@
 name: ${name}
 version: ${version}
-author: "LetsGoAway"
+author: "LetsGoAway, leemwood"
 main: dev.letsgoaway.geyserextras.bungee.GeyserExtrasBungee
 depends:
   - "Geyser-BungeeCord"

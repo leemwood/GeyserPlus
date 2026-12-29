@@ -1,6 +1,6 @@
 name: ${name}
 version: ${version}
-author: "LetsGoAway"
+authors: [LetsGoAway, leemwood]
 main: dev.letsgoaway.geyserextras.spigot.GeyserExtrasSpigot
 api-version: '1.16'
 depend:
@@ -8,7 +8,7 @@ depend:
 softdepend:
   - floodgate
   - packetevents
-website: geyserextras.letsgoaway.dev
+website: https://github.com/leemwood/GeyserPlus
 commands:
   geyserextras:
     description: Open the GeyserPlus menu.

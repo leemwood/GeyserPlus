@@ -260,9 +260,7 @@ public class PreferencesData {
                 session.camera().clearCameraInstructions();
                 return;
             }
-            // It wont equal null because the only one that can be null is OFF which we already handled
-            assert perspective.getGeyser() != null;
-            session.camera().forceCameraPerspective(perspective.getGeyser());
+            session.camera().setCamera(perspective.getGeyser());
         }
     }
 }

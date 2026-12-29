@@ -57,7 +57,7 @@ def main():
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
     if not re.fullmatch(r"v\d+\.\d+\.\d+", args.tag):
-        parser.error("Expected a stable release tag such as v2.2.0")
+        parser.error("Expected a stable release tag such as v2.2.1")
     version = args.tag[1:]
     configured = re.search(r"(?m)^version\s*=\s*(\S+)", Path("gradle.properties").read_text())[1]
     if version != configured:
@@ -80,7 +80,7 @@ def main():
             "name": f"GeyserPlus {version} — {label}", "version_number": version,
             "changelog": changes,
             "dependencies": [] if loaders == ["geyser"] else [{"project_id": GEYSER, "dependency_type": "required"}],
-            "game_versions": ["26.3"], "version_type": "release", "loaders": loaders,
+            "game_versions": ["26.4", "26.4.1"], "version_type": "release", "loaders": loaders,
             "featured": True, "project_id": PROJECT, "file_parts": ["file"], "primary_file": "file",
         }
         prepared.append((name, artifact, metadata))

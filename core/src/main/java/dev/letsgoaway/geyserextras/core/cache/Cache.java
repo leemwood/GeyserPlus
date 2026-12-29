@@ -1,11 +1,8 @@
 package dev.letsgoaway.geyserextras.core.cache;
 
 import com.fasterxml.jackson.databind.DeserializationFeature;
-import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.google.gson.Gson;
-import com.google.gson.GsonBuilder;
-import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import dev.letsgoaway.geyserextras.core.locale.GELocale;
 import dev.letsgoaway.geyserextras.core.parity.java.menus.packs.PackLoader;
@@ -14,7 +11,6 @@ import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.PrintWriter;
-import java.net.URL;
 import java.nio.file.DirectoryStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -34,7 +30,6 @@ public class Cache {
     public static CacheDates CACHE_DATES;
 
     public static Path DATES_PATH;
-    public static Path CREDITS_PATH;
 
     public static Path LANGUAGE_FOLDER;
 
@@ -44,7 +39,6 @@ public class Cache {
         CACHE_FOLDER = SERVER.getPluginFolder().resolve("cache/");
 
         DATES_PATH = CACHE_FOLDER.resolve("dates.json");
-        CREDITS_PATH = CACHE_FOLDER.resolve("credits.txt");
         LANGUAGE_FOLDER = CACHE_FOLDER.resolve("langs/");
 
         try {
@@ -59,10 +53,13 @@ public class Cache {
             }
         } catch (Exception ignored) {
         }
-        downloadAll();
+        if (checkData()) {
+            SERVER.log("Downloading languages...");
+            downloadLanguages();
+        }
 
         SERVER.log("Loading cache...");
-        loadData();
+        GELocale.loadAll();
 
         SERVER.log("Loading resources...");
         PackCacheUtils.initialize();
@@ -73,38 +70,6 @@ public class Cache {
         try {
             JSON_MAPPER.writeValue(DATES_PATH.toFile(), CACHE_DATES);
         } catch (IOException e) {
-        }
-    }
-
-    public static void downloadAll() {
-        boolean dataNeedsUpdate = checkData();
-        if (dataNeedsUpdate || !CREDITS_PATH.toFile().exists()) {
-            downloadCredits();
-        }
-        if (dataNeedsUpdate) {
-            SERVER.log("Downloading languages...");
-            downloadLanguages();
-        }
-    }
-
-    public static String CREDITS_TEXT = "";
-
-    public static void loadData() {
-        try (FileInputStream data = new FileInputStream(CREDITS_PATH.toFile())) {
-            CREDITS_TEXT = new String(data.readAllBytes()).replaceAll("&", "§");
-        } catch (Exception e) {
-            CREDITS_TEXT = "Error loading credits :/";
-        }
-        GELocale.loadAll();
-    }
-
-
-    private static void downloadCredits() {
-        InputStream in = HTTP.request(REPO+"credits.txt");
-        try {
-            Files.copy(in, CREDITS_PATH, StandardCopyOption.REPLACE_EXISTING);
-        } catch (IOException e) {
-            throw new RuntimeException(e);
         }
     }
 
