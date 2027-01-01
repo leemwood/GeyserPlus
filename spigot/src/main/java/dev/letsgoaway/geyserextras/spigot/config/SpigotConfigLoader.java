@@ -10,14 +10,13 @@ import org.spongepowered.configurate.yaml.YamlConfigurationLoader;
 import java.nio.file.Path;
 
 import static dev.letsgoaway.geyserextras.core.GeyserExtras.SERVER;
+import static dev.letsgoaway.geyserextras.core.config.ConfigLoader.DOCUMENTATION;
 import static dev.letsgoaway.geyserextras.spigot.GeyserExtrasSpigot.SPIGOT;
 
 public class SpigotConfigLoader {
 
     public static final int LATEST_VERSION = 4;
-    private static final String HEADER = """
-            GeyserExtras - Spigot Configuration
-            """;
+    private static final String HEADER = "GeyserPlus - Spigot Configuration\n" + DOCUMENTATION;
     private static final ConfigurationTransformation.Versioned transformer = ConfigurationTransformation.versionedBuilder()
             .addVersion(1, zeroToOne())
             .addVersion(2, ConfigurationTransformation.builder().build())

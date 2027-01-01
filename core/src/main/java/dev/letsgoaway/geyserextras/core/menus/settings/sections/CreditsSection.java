@@ -10,6 +10,9 @@ import org.geysermc.geyser.session.GeyserSession;
 
 import java.util.List;
 
+import static dev.letsgoaway.geyserextras.core.GeyserExtras.DOCS_EN;
+import static dev.letsgoaway.geyserextras.core.GeyserExtras.DOCS_ZH;
+
 public class CreditsSection extends Section {
     private static final String PROJECT = "https://github.com/leemwood/GeyserPlus";
 
@@ -27,6 +30,8 @@ public class CreditsSection extends Section {
                 zh ? "实验功能：基岩版大坐标精度修复（界域）" : "Experimental: Bedrock coordinate precision (regions)",
                 "",
                 zh ? "§b§l项目与反馈§r" : "§b§lProject and feedback§r",
+                zh ? "官方文档" : "Official documentation",
+                zh ? DOCS_ZH : DOCS_EN,
                 PROJECT, PROJECT + "/issues",
                 zh ? "QQ 交流群：964498276" : "QQ group: 964498276",
                 "",

@@ -1,0 +1,34 @@
+name: Sync Modrinth project page
+
+on: workflow_dispatch
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    if: github.repository == 'leemwood/GeyserPlus' && github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Prepare project description from GitHub and README
+        run: |
+          jq -e --rawfile body README.md '
+            .repository | select((.description | length) > 0 and (.description | length) <= 255)
+            | select(.homepage == "https://lemwood.miawa.cn/docs/category/geyserplus")
+            | .homepage as $docs
+            | select($body | startswith("# GeyserPlus\n") and contains($docs))
+            | {description, body: $body, wiki_url: .homepage}
+          ' "$GITHUB_EVENT_PATH" > project.json
+      - name: Update only the Modrinth project page
+        env:
+          MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
+        run: |
+          test -n "$MODRINTH_TOKEN"
+          curl --fail --silent --show-error --request PATCH \
+            --user-agent 'leemwood/GeyserPlus (github.com/leemwood/GeyserPlus)' \
+            --header "Authorization: $MODRINTH_TOKEN" --json @project.json \
+            https://api.modrinth.com/v2/project/MMHzAVoW

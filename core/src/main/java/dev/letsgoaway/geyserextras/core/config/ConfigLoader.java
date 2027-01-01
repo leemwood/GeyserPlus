@@ -13,17 +13,19 @@ import org.spongepowered.configurate.yaml.YamlConfigurationLoader;
 
 import java.nio.file.Path;
 
+import static dev.letsgoaway.geyserextras.core.GeyserExtras.DOCS_EN;
+import static dev.letsgoaway.geyserextras.core.GeyserExtras.DOCS_ZH;
 import static dev.letsgoaway.geyserextras.core.GeyserExtras.GE;
 import static dev.letsgoaway.geyserextras.core.GeyserExtras.SERVER;
 
 public class ConfigLoader {
 
     public static final int LATEST_VERSION = 6;
-    private static final String HEADER = """
-            GeyserExtras
-            If Geyser is detected, all required config changes will be automatically applied.
-            For more details, go to https://geyserextras.letsgoaway.dev/
-            """;
+    public static final String DOCUMENTATION = """
+            Documentation (zh): %s
+            Documentation (en): %s
+            """.formatted(DOCS_ZH, DOCS_EN);
+    private static final String HEADER = "GeyserPlus\n" + DOCUMENTATION;
     private static final ConfigurationTransformation.Versioned transformer = ConfigurationTransformation.versionedBuilder()
             .addVersion(1, zeroToOne())
             .addVersion(2, oneToTwo())

@@ -1,12 +1,14 @@
 # GeyserPlus
 
-A plugin which attempts to unify features for Bedrock Edition players on Java Edition servers with [GeyserMC](https://geysermc.org), as well as other handy features for Bedrock players.
+GeyserPlus adds Java menus, combat sounds, and personal skin and cape settings for Bedrock players on Java servers running [GeyserMC](https://geysermc.org).
+
+**Official documentation:** [中文文档](https://lemwood.miawa.cn/docs/category/geyserplus) · [English](https://lemwood.miawa.cn/en/docs/category/geyserplus)
 
 > **[v2.2.1](https://github.com/leemwood/GeyserPlus/releases/tag/v2.2.1)** introduces an experimental fix for Bedrock coordinate precision at long distances. It is **off by default** and requires **Paper 26.4.1 with Geyser-Spigot 2.13.0**. For Geyser 2.12.1 / Minecraft Java 26.3, use [v2.2.0](https://github.com/leemwood/GeyserPlus/releases/tag/v2.2.0).
 
 [![GitHub release](https://img.shields.io/github/v/release/leemwood/GeyserPlus?logo=github)](https://github.com/leemwood/GeyserPlus/releases)
 [![Modrinth](https://img.shields.io/modrinth/v/geyserplus?logo=modrinth)](https://modrinth.com/plugin/geyserplus)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/leemwood/GeyserPlus/blob/master/LICENSE)
 
 **Supported platforms:** Spigot · Paper · Purpur · BungeeCord · Waterfall · Velocity · Geyser Standalone (extension)
 
@@ -42,7 +44,7 @@ Get the latest release on [GitHub Releases](https://github.com/leemwood/GeyserPl
 - **Minecraft Java 26.4.1** works directly. For a **26.4** backend, install ViaVersion with 26.4.1 support (tested with 5.13.2 on Paper). Geyser uses protocol 779, while 26.4 uses 778.
 - Java **21+** (note: Minecraft 26.x servers themselves require Java 25)
 - Velocity users: **Velocity 4.0.0+** (older Velocity ships an incompatible adventure version)
-- [Floodgate](https://geysermc.org/download#floodgate) recommended — menus and per-player settings are only available to Floodgate players
+- [Floodgate](https://geysermc.org/download#floodgate) is recommended for linked Java skins and capes. Without Floodgate, GeyserPlus sends menus directly through Geyser.
 
 ### Upgrading from GeyserExtras
 
@@ -73,7 +75,7 @@ Bedrock viewers receive the selected skin, cape and compatible custom geometry, 
 
 Java viewers use Floodgate's signed skin conversion, which requires the conversion service and local Floodgate event integration. Vanilla Java cannot reproduce Bedrock-only models, persona pieces or animations, and uses the cape bundled in the signed profile rather than arbitrary cross-source combinations. Conversion/download failures may delay Java-side updates.
 
-See [the changelog](CHANGELOG.md) for release notes and compatibility details.
+See [the changelog](https://github.com/leemwood/GeyserPlus/blob/master/CHANGELOG.md) for release notes and compatibility details.
 
 ### Experimental Bedrock spear combat (server owners)
 
@@ -115,7 +117,6 @@ GeyserPlus is a community continuation of [GeyserExtras](https://github.com/Geys
 
 - Maintainer: [leemwood](https://github.com/leemwood)
 - Thanks to the GeyserMC team, the community and all original contributors and translators. See `/ge` → Settings → Credits for the full acknowledgements.
-- Wiki (upstream, may be outdated): https://geyserextras.letsgoaway.dev/
 
 ## Other parity plugins that work great with GeyserPlus
 

@@ -32,6 +32,9 @@ import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
 public class GeyserExtras implements EventRegistrar {
+    public static final String DOCS_ZH = "https://lemwood.miawa.cn/docs/category/geyserplus";
+    public static final String DOCS_EN = "https://lemwood.miawa.cn/en/docs/category/geyserplus";
+
     public static GeyserExtras GE;
     public static Server SERVER;
     public GeyserApi geyserApi;
